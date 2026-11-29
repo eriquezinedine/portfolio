@@ -3,3 +3,6 @@
 .DS_Store
 Thumbs.db
 .impeccable/hook.cache.json
+
+.vercel
+.env*
