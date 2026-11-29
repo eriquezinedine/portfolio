@@ -89,6 +89,7 @@
   .tile{width:40px;height:40px;border-radius:11px;flex:none;object-fit:cover;background:var(--tile)}
   .row .k{font-size:12.5px;color:var(--ink-2)}
   .row .v{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .row > span:not(.icon-tile):not(.handle){min-width:0}
   .arr{display:inline-block;width:14px;height:14px;flex:none;background:currentColor;opacity:.7;transition:transform .2s,opacity .2s;
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
             mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -208,7 +209,7 @@
     .shot{scroll-snap-align:start}
   }
   @media (max-width:900px){
-    .layout{grid-template-columns:1fr;padding:20px 16px;gap:32px}
+    .layout{grid-template-columns:minmax(0,1fr);padding:20px 16px;gap:32px}
     aside{position:static;max-height:none;overflow:visible}
     .head .appicon{width:72px;height:72px;border-radius:18px}
     .cell{padding:22px 18px}
@@ -247,7 +248,7 @@
         </a>
         <a class="row" href="mailto:eriquezinedine@gmail.com">
           <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg></span>
-          <span><span class="k">Email</span><span class="v">eriquezinedine@gmail.com <span class="arr" aria-hidden="true"></span></span></span>
+          <span><span class="k">Email</span><span class="v"><span>eriquezinedine<wbr>@gmail.com</span> <span class="arr" aria-hidden="true"></span></span></span>
           <span class="handle"><img class="flag" src="assets/flags/pe.svg" alt="Perú"></span>
         </a>
       </div>
