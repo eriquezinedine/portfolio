@@ -279,7 +279,7 @@
 
 <script>
 const CO = {
-  zpj:{name:"ZPJStudio", logo:null, ini:"ZPJ", meta:"Estudio propio · Lima, Perú"},
+  zpj:{name:"ZPJStudio", logo:"assets/logos/zpjstudio.png", web:"https://zpjstudio.com/", meta:"Estudio propio · Lima, Perú"},
   smartup:{name:"SmartUp Software", logo:"assets/logos/smartup.jpg", li:"https://www.linkedin.com/company/smartup-software/"},
   fromsolvers:{name:"FromSolvers", logo:"assets/logos/fromsolvers.jpg", li:"https://www.linkedin.com/company/fromsolvers/"},
   abbey:{name:"ABBEY", logo:"assets/logos/abbey.jpg", li:"https://www.linkedin.com/company/corporacionabbey/"}
@@ -383,7 +383,8 @@ const PROJECTS = [
 ];
 
 const LI_SVG='<svg viewBox="0 0 24 24" fill="#fff"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>';
-const coMark = (c,cls="cologo") => c.logo ? `<img class="${cls}" src="${c.logo}" alt="">` : `<span class="ini">${c.ini}</span>`;
+const WEB_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5S9.4 5.2 12 2.5z"/></svg>';
+const coMark =(c,cls="cologo") => c.logo ? `<img class="${cls}" src="${c.logo}" alt="">` : `<span class="ini">${c.ini}</span>`;
 const appIcon = (p,cls) => p.icon ? `<img class="${cls}" src="${p.icon}" alt="Logo de ${p.name}">` : `<span class="${cls}" style="display:grid;place-items:center;font-weight:800;background:var(--tile)">${CO[p.co].ini}</span>`;
 
 function renderList(){
@@ -432,7 +433,8 @@ function select(id,scroll){
     <div class="cell"><h3>Empresa</h3>
       <div class="company">${c.logo?`<img src="${c.logo}" alt="Logo de ${c.name}">`:`<span class="big">${c.ini}</span>`}
         <div><b>${c.name}</b><span>${c.meta || (f?`Cliente en ${f[0]}`:p.period)}</span></div>
-        ${c.li?`<a class="li" href="${c.li}" target="_blank" rel="noopener" aria-label="LinkedIn de ${c.name}">${LI_SVG}</a>`:""}</div></div>
+        ${c.li?`<a class="li" href="${c.li}" target="_blank" rel="noopener" aria-label="LinkedIn de ${c.name}">${LI_SVG}</a>`:""}
+        ${c.web?`<a class="li" href="${c.web}" target="_blank" rel="noopener" aria-label="Sitio web de ${c.name}">${WEB_SVG}</a>`:""}</div></div>
     <div class="cell"><h3>Disponible en</h3><div class="badges">${badges}</div></div>`;
 
   document.getElementById("screens-note").textContent = p.note;
