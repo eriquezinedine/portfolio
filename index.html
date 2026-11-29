@@ -150,6 +150,9 @@
   .features li{display:grid;grid-template-columns:10px 1fr;gap:14px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
   .features .n{width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--accent)}
   .features b{display:block;color:var(--ink);font-weight:700;font-size:15px;margin-bottom:2px}
+  .features .tag{display:inline-flex;align-items:center;gap:5px;vertical-align:2px;margin-left:8px;padding:3px 9px;border-radius:100px;
+    font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap;color:#ffd27a;background:rgba(255,190,60,.12);border:1px solid rgba(255,190,60,.35)}
+  .features .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{font-size:13px;font-weight:600;padding:7px 13px;border-radius:100px;background:var(--panel-2);color:var(--ink);border:1px solid var(--line)}
@@ -293,7 +296,7 @@ const PROJECTS = [
     tech:["Flutter","Dart","Riverpod","Node.js","E2EE","bcrypt","Apple HealthKit","Open Food Facts","Instagram API","SuuprTests","Agentes IA vía ADB","Universal / App Links","Push"],
     hi:3,
     features:[
-      ["Chat cifrado de extremo a extremo","Gestión de claves entre la app Flutter y el servidor Node.js, con hash de contraseñas en bcrypt."],
+      ["Agente de chat con cifrado de extremo a extremo","Gestión de claves entre la app Flutter y el servidor Node.js, con hash de contraseñas en bcrypt.","En desarrollo"],
       ["IA multimodal","Registro de comidas a partir de fotos, texto y voz."],
       ["Testing automatizado","E2E con SuuprTests, agentes de IA conectados al dispositivo por ADB y pruebas unitarias."],
       ["Apple HealthKit","Sincroniza actividad diaria y gasto calórico en iOS."],
@@ -307,7 +310,7 @@ const PROJECTS = [
   { id:"relay", group:"company", co:"smartup", country:"gb", name:"Relay Copilot", sub:"App para repartidores",
     icon:"assets/relay/icon.jpg", period:"02/2025 — 09/2026", role:"Ingeniero de Software Móvil",
     tagline:"La app de los repartidores de <b>Relay Technologies (Reino Unido)</b>: guía al courier desde la recogida de paquetes en el pitstop hasta cada entrega.",
-    tech:["Flutter","Riverpod","Hive","Isar","Google Maps","Maestro E2E","GitHub Actions","Codemagic","Sentry","MS Clarity","LaunchDarkly","customer.io","Gemini","Claude"],
+    tech:["Flutter","Riverpod","Hive","Isar","Google Maps","Maestro E2E","GitHub Actions","Codemagic","Sentry","MS Clarity","LaunchDarkly","customer.io","Claude"],
     hi:3,
     features:[
       ["Rendimiento en mapas","Ajusté y mantuve forks de paquetes de terceros para reducir el costo de renderizado."],
@@ -315,7 +318,7 @@ const PROJECTS = [
       ["Procesos en segundo plano","Persistencia local con Hive e Isar para flujos de logística."],
       ["CI/CD","GitHub Actions y Codemagic: builds, pruebas y publicación en tiendas."],
       ["Observabilidad","Sentry, Microsoft Clarity y feature flags con LaunchDarkly."],
-      ["IA generativa en producción","Integración de Gemini y Claude en funcionalidades móviles."]
+      ["IA generativa en producción","Integración de Claude en funcionalidades móviles."]
     ],
     stores:{play:"https://play.google.com/store/apps/details?id=co.relaytech.copilot", ios:"https://apps.apple.com/gb/app/relay-copilot/id6450905421"},
     note:"Capturas de la App Store",
@@ -427,7 +430,7 @@ function select(id,scroll){
   info.style.animation="none";info.offsetHeight;info.style.animation="";
   info.innerHTML = `
     <div class="cell feat"><h3>Features que logré</h3>
-      <ul class="features">${p.features.map(([b,t],i)=>`<li><span class="n" aria-hidden="true"></span><span><b>${b}</b>${t}</span></li>`).join("")}</ul></div>
+      <ul class="features">${p.features.map(([b,t,tag])=>`<li><span class="n" aria-hidden="true"></span><span><b>${b}${tag?`<span class="tag">${tag}</span>`:""}</b>${t}</span></li>`).join("")}</ul></div>
     <div class="cell tech"><h3>Tecnologías</h3>
       <div class="chips">${p.tech.map((t,i)=>`<span class="chip${i<p.hi?" aurora":""}">${t}</span>`).join("")}</div></div>
     <div class="cell"><h3>Empresa</h3>
