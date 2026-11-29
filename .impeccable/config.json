@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-11-29T01:52:15.511Z",
+        "reason": "user confirmed: asked to keep fioapp.net typography (Plus Jakarta Sans) while switching palette"
+      }
+    ]
+  }
+}
